@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>export</title></head>
+<body>
+<pre id="out"></pre>
+<!-- 잠그기 전 원본은 저장소 밖 ../../스케줄원본 폴더에 있어요 -->
+<script src="../../스케줄원본/bus.js"></script>
+<script src="../../스케줄원본/schedule.js"></script>
+<script src="../js/core.js"></script>
+<script>
+  // PC에서 월간 이미지를 만들 때 쓰는 페이지 (tools/export-png.js 가 엽니다)
+  const key = new URLSearchParams(location.search).get('month');
+  const cv = CrewBus.renderMonthImage(key, CrewBus.merged({}), { scale: 2 });
+  document.getElementById('out').textContent = cv.toDataURL('image/png');
+</script>
+</body>
+</html>

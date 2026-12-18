@@ -1,0 +1,16 @@
+{
+  "name": "출근버스 · 비행 스케줄",
+  "short_name": "출근버스",
+  "description": "비행 스케줄로 쇼업 시간과 공항 리무진 버스를 계산해요",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f8",
+  "theme_color": "#0f2d6b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,5 @@
+# 원본 스케줄과 열쇠는 저장소 밖(../스케줄원본)에 둬요. 혹시 들어와도 올라가지 않게 한 번 더 막아요.
+data/schedule.js
+data/bus.js
+*잠금키*.json
+*.key.json

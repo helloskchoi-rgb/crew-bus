@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>출근버스</title>
+  <meta name="theme-color" content="#0f2d6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="출근버스">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <button id="prevMonth" class="nav-btn" aria-label="이전 달">‹</button>
+      <h1 id="monthTitle">비행 스케줄</h1>
+      <button id="nextMonth" class="nav-btn" aria-label="다음 달">›</button>
+      <button id="openSettings" class="gear-btn" aria-label="설정">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+      </button>
+    </div>
+    <button id="quickSetting" class="quick" type="button"></button>
+  </header>
+
+  <main>
+    <section id="next" class="next-card" aria-live="polite"></section>
+
+    <section class="cal-wrap" aria-label="월간 달력">
+      <div class="legend">
+        <span><i class="dot su"></i>쇼업</span>
+        <span><i class="dot bus"></i>출근버스</span>
+        <span><i class="dot ret"></i>귀가버스</span>
+      </div>
+      <div class="cal-head"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="calendar" class="cal"></div>
+    </section>
+
+    <section class="actions">
+      <button id="saveImage" class="act" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 11.5V18h14v-1.2l-4-4.3-3.2 3.4-2.3-2.4L5 15.5ZM8.5 7a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg>
+        이미지로 저장
+      </button>
+      <button id="exportCal" class="act" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2ZM5 9v10h14V9H5Zm6 2h2v2h2v2h-2v2h-2v-2H9v-2h2v-2Z"/></svg>
+        캘린더에 추가
+      </button>
+    </section>
+
+    <section>
+      <h2 class="sec-title">출근 · 귀가 일정</h2>
+      <div id="list" class="list"></div>
+    </section>
+
+    <p id="foot" class="foot"></p>
+  </main>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h2 id="sheetTitle">설정</h2>
+        <button class="sheet-done" type="button" data-close>완료</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-note">값을 바꾸면 쇼업·버스 시간이 바로 다시 계산돼요.</p>
+        <div id="steppers" class="group"></div>
+
+        <h3 class="group-title">출퇴근 시간대 <small>이 시간에 출발하는 버스는 '출퇴근' 소요시간으로 계산</small></h3>
+        <div class="group">
+          <div class="row">
+            <span class="row-label">시간대 1</span>
+            <span class="range"><input type="time" id="rush1a"> ~ <input type="time" id="rush1b"></span>
+          </div>
+          <div class="row">
+            <span class="row-label">시간대 2</span>
+            <span class="range"><input type="time" id="rush2a"> ~ <input type="time" id="rush2b"></span>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="row switch-row">
+            <span class="row-label">TVL(편승) 편도 출근 계산<small>예: KE0491 TVL</small></span>
+            <input type="checkbox" id="includeTvl" class="switch">
+          </label>
+        </div>
+
+        <h3 class="group-title">버스 시간표 <small>시간표가 바뀌면 여기서 고쳐주세요 (쉼표나 띄어쓰기로 구분)</small></h3>
+        <div class="group pad">
+          <label class="tt-label" for="outTimes" id="outLabel">출근 버스 출발</label>
+          <textarea id="outTimes" rows="4" spellcheck="false"></textarea>
+          <label class="tt-label" for="inTimes" id="inLabel">귀가 버스 출발</label>
+          <textarea id="inTimes" rows="4" spellcheck="false"></textarea>
+          <button id="resetTimes" class="link-btn" type="button">기본 시간표로 되돌리기</button>
+        </div>
+
+        <button id="resetAll" class="danger-btn" type="button">모든 설정 처음 값으로</button>
+        <button id="forgetKey" class="danger-btn subtle" type="button" hidden>이 휴대폰에서 비밀번호 지우기</button>
+        <p id="busSource" class="sheet-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="lock" class="lock" hidden>
+    <form id="lockForm" class="lock-box" autocomplete="on">
+      <img src="icons/icon-192.png" class="lock-icon" alt="" width="72" height="72">
+      <h2>출근버스</h2>
+      <p>스케줄을 보려면 비밀번호를 넣어주세요.<br>이 휴대폰에서는 한 번만 넣으면 돼요.</p>
+      <input type="text" name="username" value="출근버스" autocomplete="username" hidden>
+      <input type="password" id="lockPass" name="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
+      <button id="lockBtn" type="submit">열기</button>
+      <p id="lockMsg" class="lock-msg" role="alert"></p>
+    </form>
+  </div>
+
+  <script src="data/schedule.enc.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
